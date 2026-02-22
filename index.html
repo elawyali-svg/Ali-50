@@ -76,7 +76,6 @@
             transform: scale(1.1);
         }
 
-
         /* --- تنسيق القائمة الرئيسية --- */
         #mainMenu {
             text-align: center;
@@ -85,11 +84,48 @@
             max-width: 400px;
         }
 
+        /* الهيدر الجديد للقائمة الرئيسية */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            width: 100%;
+        }
+
         .main-title {
             font-size: 2.5rem;
             color: #880e4f;
-            margin-bottom: 2rem;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        /* زر التحميل الأوفلاين */
+        .download-btn {
+            background-color: #880e4f;
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: background-color 0.2s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            line-height: 1;
+            font-family: 'Segoe UI', sans-serif;
+            border: 2px solid white;
+            padding: 0;
+        }
+
+        .download-btn:hover {
+            background-color: #6a0b3e;
+            transform: scale(1.1);
         }
 
         .menu-grid {
@@ -288,7 +324,11 @@
     </a>
 
     <div id="mainMenu">
-        <h1 class="main-title">🕌 Muslim</h1>
+        <!-- تم إضافة الهيدر الذي يحتوي على العنوان وزر التحميل -->
+        <div class="main-header">
+            <h1 class="main-title">🕌 Muslim</h1>
+            <button class="download-btn" onclick="downloadOffline()" title="تحميل النسخة الأوفلاين">📥</button>
+        </div>
         <div class="menu-grid">
             <button class="menu-btn btn-morning" onclick="openApp('morning')">☀️ أذكار الصباح</button>
             <button class="menu-btn btn-evening" onclick="openApp('evening')">🌙 أذكار المساء</button>
@@ -709,7 +749,27 @@
             isDragging = false;
             dhikrContainer.style.cursor = 'grab';
         });
-        
+
+        // ================= دالة تحميل النسخة الأوفلاين (جديدة) =================
+        function downloadOffline() {
+            // الحصول على محتوى الصفحة بالكامل
+            const htmlContent = document.documentElement.outerHTML;
+            
+            // إنشاء Blob من المحتوى
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            
+            // إنشاء رابط تحميل مؤقت
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Muslim-Adhkar-Offline.html'; // اسم الملف عند التحميل
+            document.body.appendChild(a);
+            a.click(); // محاكاة النقر على الرابط
+            
+            // تنظيف
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
     </script>
 </body>
 </html>
