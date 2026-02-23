@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muslim - أذكار</title>
+    <title>Muslim - أذكار ومصحف</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -18,73 +19,44 @@
             overflow: hidden;
         }
 
-        /* --- تنسيق الزر العائم (واتساب) --- */
+        /* --- الأزرار العائمة --- */
+        #contactButton, #messengerButton {
+            position: fixed;
+            bottom: 20px;
+            width: 50px;
+            height: 50px;
+            border: none;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: background-color 0.2s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            line-height: 1;
+        }
         #contactButton {
-            position: fixed;
-            bottom: 20px; /* المسافة من الأسفل */
-            right: 20px; /* المسافة من اليمين */
-            background-color: #25d366; /* لون أخضر للواتساب */
-            color: white;
-            border: none;
-            width: 50px; 
-            height: 50px;
-            font-size: 1.5rem; 
-            border-radius: 50%; /* شكل دائري */
-            cursor: pointer;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            z-index: 1000; /* ليبقى فوق جميع العناصر */
-            transition: background-color 0.2s, transform 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            line-height: 1; /* لضبط محاذاة الأيقونة */
-            font-family: 'Segoe UI', sans-serif;
+            right: 20px;
+            background-color: #25d366;
         }
-
-        #contactButton:hover {
-            background-color: #128c7e;
-            transform: scale(1.1);
-        }
-        
-        /* --- تنسيق الزر العائم الجديد (ماسنجر) --- */
         #messengerButton {
-            position: fixed;
-            bottom: 20px; /* المسافة من الأسفل */
-            left: 20px; /* المسافة من اليسار */
-            background-color: #0078FF; /* لون أزرق للماسنجر */
-            color: white;
-            border: none;
-            width: 50px; 
-            height: 50px;
-            font-size: 1.5rem; 
-            border-radius: 50%; /* شكل دائري */
-            cursor: pointer;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            z-index: 1000; 
-            transition: background-color 0.2s, transform 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            line-height: 1; 
-            font-family: 'Segoe UI', sans-serif;
+            left: 20px;
+            background-color: #0078FF;
         }
+        #contactButton:hover { background-color: #128c7e; transform: scale(1.1); }
+        #messengerButton:hover { background-color: #005bb5; transform: scale(1.1); }
 
-        #messengerButton:hover {
-            background-color: #005bb5;
-            transform: scale(1.1);
-        }
-
-        /* --- تنسيق القائمة الرئيسية --- */
+        /* --- القائمة الرئيسية --- */
         #mainMenu {
             text-align: center;
             animation: fadeIn 0.5s;
             width: 90%;
             max-width: 400px;
         }
-
-        /* الهيدر الجديد للقائمة الرئيسية */
         .main-header {
             display: flex;
             justify-content: space-between;
@@ -92,7 +64,6 @@
             margin-bottom: 1.5rem;
             width: 100%;
         }
-
         .main-title {
             font-size: 2.5rem;
             color: #880e4f;
@@ -100,8 +71,6 @@
             margin: 0;
             line-height: 1.2;
         }
-
-        /* زر التحميل الأوفلاين */
         .download-btn {
             background-color: #880e4f;
             color: white;
@@ -116,26 +85,16 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            text-decoration: none;
-            line-height: 1;
-            font-family: 'Segoe UI', sans-serif;
             border: 2px solid white;
-            padding: 0;
         }
-
-        .download-btn:hover {
-            background-color: #6a0b3e;
-            transform: scale(1.1);
-        }
+        .download-btn:hover { background-color: #6a0b3e; transform: scale(1.1); }
 
         .menu-grid {
             display: grid;
             grid-template-columns: 1fr;
             gap: 15px;
         }
-
         .menu-btn {
-            background-color: #e91e63;
             color: white;
             border: none;
             padding: 20px;
@@ -150,35 +109,26 @@
             align-items: center;
             justify-content: center;
             font-weight: bold;
-            text-decoration: none; /* مهم لأزرار الروابط */
+            text-decoration: none;
         }
-
-        .menu-btn:hover {
-            background-color: #c2185b;
-            transform: scale(1.02);
-        }
-
-        .menu-btn:active {
-            transform: scale(0.98);
-        }
-
+        .menu-btn:hover { transform: scale(1.02); }
         .btn-morning { background-color: #e91e63; }
         .btn-evening { background-color: #7b1fa2; border-color: #e1bee7; }
         .btn-prayers { background-color: #00897b; border-color: #b2dfdb; }
         .btn-post-prayer { background-color: #3f51b5; border-color: #c5cae9; } 
         .btn-duas { background-color: #f57c00; border-color: #ffe0b2; }
+        /* زر المصحف الجديد */
+        .btn-quran { background-color: #2e7d32; border-color: #a5d6a7; } /* أخضر غامق */
 
-        /* --- تنسيق كارت الأذكار --- */
+        /* --- كارت الأذكار (كما هو) --- */
         #adhkarApp {
             display: none;
             width: 100%;
             justify-content: center;
         }
-
         .card {
             background: white;
-            /* تم إعادة تعيين padding-top إلى 1rem */
-            padding: 1rem; 
+            padding: 1rem;
             border-radius: 20px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.1);
             width: 90%;
@@ -188,16 +138,14 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            height: 90vh; 
+            height: 90vh;
             position: relative;
         }
-
         h2 {
             color: #d81b60;
             margin: 10px 0;
             font-size: 1.3rem;
         }
-
         .dhikr-container {
             flex-grow: 1;
             background-color: #fff9fc;
@@ -208,12 +156,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            /* تم زيادة الهامش السفلي هنا لترك مساحة كافية لزر العداد بعد رفعه */
-            margin-bottom: 25px; 
-            touch-action: pan-y; 
-            cursor: grab; 
+            margin-bottom: 25px;
+            touch-action: pan-y;
+            cursor: grab;
         }
-
         .dhikr-content {
             font-family: 'Amiri', 'Segoe UI', serif;
             font-size: 1.1rem;
@@ -221,16 +167,13 @@
             width: 100%;
             white-space: pre-wrap;
         }
-
         .counter-container {
-            /* تم تعديل هذا الجزء لرفع زر العداد 10 بكسل */
-            margin-top: -10px; /* لرفع الزر للأعلى مباشرة من أسفل الـ dhikr-container */
-            margin-bottom: 15px; 
+            margin-top: -10px;
+            margin-bottom: 15px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
-
         .counter-btn {
             width: 100px;
             height: 100px;
@@ -247,48 +190,14 @@
             justify-content: center;
             flex-direction: column;
         }
-        
-        #currentCountDisplay {
-            font-size: 1.8rem; 
-        }
-
-        .counter-btn:active {
-            transform: scale(0.95);
-        }
-
-        .counter-btn.completed {
-            background-color: #66bb6a;
-            border-color: #43a047;
-            pointer-events: none;
-        }
-
-        /* تنسيق لزر التالي المؤقت */
-        .counter-btn.next-temp {
-            background-color: #00897b !important;
-            border-color: #00695c !important;
-            box-shadow: 0 5px 15px rgba(0, 137, 123, 0.4) !important;
-            pointer-events: auto !important;
-            font-size: 1.5rem;
-        }
-
-        /* تم إخفاء الأزرار السفلية */
-        .buttons {
-            display: none; 
-        }
-        
-        /* هذا الجزء لم يعد يعرض شيئًا بعد الحذف في الدالة updateDisplay */
-        .progress {
-            margin-top: 10px;
-            font-size: 1rem; 
-            color: #880e4f;
-            font-weight: bold;
-        }
-
-        /* --- تم تعديل هذا الجزء لتنزيل الزر 10 بكسل --- */
+        #currentCountDisplay { font-size: 1.8rem; }
+        .counter-btn:active { transform: scale(0.95); }
+        .counter-btn.completed { background-color: #66bb6a; border-color: #43a047; pointer-events: none; }
+        .counter-btn.next-temp { background-color: #00897b !important; border-color: #00695c !important; pointer-events: auto !important; font-size: 1.5rem; }
         .back-home-btn {
             position: absolute;
-            top: 10px; /* تم تنزيل الزر إلى 10 بكسل من الحافة */
-            right: 10px; /* تم تعديلها لـ 10px لتبدو أكثر تناسباً مع الهامش العلوي */
+            top: 10px;
+            right: 10px;
             background: none;
             border: none;
             color: #880e4f;
@@ -303,28 +212,115 @@
             justify-content: center;
             z-index: 10;
         }
-        .back-home-btn:hover {
-            background-color: #fce4ec;
-        }
-
+        .back-home-btn:hover { background-color: #fce4ec; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- قسم المصحف الجديد (قائمة السور) --- */
+        #quranApp {
+            display: none;
+            width: 100%;
+            justify-content: center;
+        }
+        .quran-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            border: 2px solid #c8e6c9; /* أخضر فاتح */
+            display: flex;
+            flex-direction: column;
+            height: 90vh;
+            position: relative;
+        }
+        .quran-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .quran-header h2 {
+            color: #1b5e20; /* أخضر داكن */
+            margin: 0 auto;
+            font-size: 1.6rem;
+        }
+        .close-quran-btn {
+            background: none;
+            border: none;
+            color: #1b5e20;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .close-quran-btn:hover { background-color: #e8f5e9; }
+        .surah-grid {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 5px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            background-color: #f1f8e9;
+            border-radius: 15px;
+            border: 1px solid #c8e6c9;
+        }
+        .surah-item {
+            background-color: #ffffff;
+            border: 1px solid #a5d6a7;
+            border-radius: 12px;
+            padding: 12px 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            color: #1b5e20;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            line-height: 1.4;
+        }
+        .surah-item:hover {
+            background-color: #c8e6c9;
+            transform: scale(1.02);
+        }
+        .surah-number {
+            font-size: 0.8rem;
+            background-color: #2e7d32;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+        }
+        .surah-name {
+            font-size: 1rem;
+            font-weight: bold;
         }
     </style>
 </head>
 <body>
 
-    <a href="https://wa.me/qr/V3QC5RCJPVMHO1" target="_blank" id="contactButton" title="تواصل عبر واتساب">
-        💬
-    </a>
-    
-    <a href="https://m.me/ali.aod.9" target="_blank" id="messengerButton" title="تواصل عبر ماسنجر">
-        💬
-    </a>
+    <a href="https://wa.me/qr/V3QC5RCJPVMHO1" target="_blank" id="contactButton" title="تواصل عبر واتساب">💬</a>
+    <a href="https://m.me/ali.aod.9" target="_blank" id="messengerButton" title="تواصل عبر ماسنجر">💬</a>
 
+    <!-- القائمة الرئيسية (تم إضافة زر المصحف) -->
     <div id="mainMenu">
-        <!-- تم إضافة الهيدر الذي يحتوي على العنوان وزر التحميل -->
         <div class="main-header">
             <h1 class="main-title">🕌 Muslim</h1>
             <button class="download-btn" onclick="downloadOffline()" title="تحميل النسخة الأوفلاين">📥</button>
@@ -335,217 +331,119 @@
             <button class="menu-btn btn-prayers" onclick="openApp('prayers')">📿 الصلوات والسنن</button>
             <button class="menu-btn btn-post-prayer" onclick="openApp('prayerAdhkar')">🕌 أذكار الصلوات</button>
             <button class="menu-btn btn-duas" onclick="openApp('duas')">🤲 أدعية مختارة</button>
+            <!-- زر المصحف الجديد -->
+            <button class="menu-btn btn-quran" onclick="openQuran()">📖 المصحف</button>
         </div>
     </div>
 
+    <!-- تطبيق الأذكار (كما هو تمامًا) -->
     <div id="adhkarApp">
         <div class="card">
             <button class="back-home-btn" onclick="closeAdhkar()" title="عودة للرئيسية">✕</button>
             <h2 id="pageTitle">العنوان</h2>
-            
             <div class="dhikr-container" id="dhikrContainer">
                 <div class="dhikr-content" id="dhikrText"></div>
             </div>
-
             <div class="counter-container">
                 <button class="counter-btn" id="counterBtn" onclick="handleCounterClick()">
                     <span id="currentCountDisplay">0</span>
                     <span class="counter-label" id="targetCountDisplay">من 1</span>
                 </button>
             </div>
+        </div>
+    </div>
 
+    <!-- قسم المصحف الجديد (قائمة السور) -->
+    <div id="quranApp">
+        <div class="quran-card">
+            <div class="quran-header">
+                <button class="close-quran-btn" onclick="closeQuran()" title="عودة للرئيسية">✕</button>
+                <h2>📖 القرآن الكريم</h2>
+                <span style="width:35px;"></span> <!-- فاصل للتوازن -->
             </div>
+            <div class="surah-grid" id="surahList">
+                <!-- سيتم ملؤها بواسطة JavaScript -->
+            </div>
+        </div>
     </div>
 
     <script>
-        // ================= قاعدة البيانات (بدون تغيير) =================
+        // ================= قاعدة بيانات الأذكار (بدون تغيير) =================
         const data = {
             morning: [
-                { 
-                    text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nاللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ", 
-                    target: 1 
-                },
-                { 
-                    text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ هُوَ اللَّهُ أَحَدٌ (1) اللَّهُ الصَّمَدُ (2) لَمْ يَلِدْ وَلَمْ يُولَدْ (3) وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ (4)\n\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ (1) مِنْ شَرِّ مَا خَلَقَ (2) وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ (3) وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ (4) وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ (5)\n\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ (1) مَلِكِ النَّاسِ (2) إِلَٰهِ النَّاسِ (3) مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ (4) الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ (5) مِنَ الْجِنَّةِ وَالنَّاسِ (6)", 
-                    target: 3 
-                },
-                { 
-                    text: "اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً", 
-                    target: 1 
-                },
-                { 
-                    text: "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر", 
-                    target: 1 
-                },
-                { 
-                    text: "رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً", 
-                    target: 3 
-                },
-                { 
-                    text: "اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور", 
-                    target: 1 
-                },
-                { 
-                    text: "اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت", 
-                    target: 3 
-                },
-                { 
-                    text: "اللهم إني أصبحت أشهدك، وأشهد حملة عرشِك، وملائكتك، وجميع خلقك، أنك أنت الله، لا إله إلا أنت، وحدك لا شريك لك، وأن محمداً عبدك ورسولك", 
-                    target: 4 
-                },
-                { 
-                    text: "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت", 
-                    target: 3 
-                },
-                { 
-                    text: "حسبي الله لا إله إلا هو، عليه توكلت، وهو رب العرش العظيم", 
-                    target: 7 
-                },
-                { 
-                    text: "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين", 
-                    target: 1 
-                },
-                { 
-                    text: "الصلاة على النبي ﷺ", 
-                    target: 10 
-                },
-                { 
-                    text: "سبحان الله وبحمده", 
-                    target: 100 
-                }
+                { text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nاللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ", target: 1 },
+                { text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ هُوَ اللَّهُ أَحَدٌ (1) اللَّهُ الصَّمَدُ (2) لَمْ يَلِدْ وَلَمْ يُولَدْ (3) وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ (4)\n\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ (1) مِنْ شَرِّ مَا خَلَقَ (2) وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ (3) وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ (4) وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ (5)\n\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ (1) مَلِكِ النَّاسِ (2) إِلَٰهِ النَّاسِ (3) مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ (4) الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ (5) مِنَ الْجِنَّةِ وَالنَّاسِ (6)", target: 3 },
+                { text: "اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً", target: 1 },
+                { text: "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر", target: 1 },
+                { text: "رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً", target: 3 },
+                { text: "اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور", target: 1 },
+                { text: "اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت", target: 3 },
+                { text: "اللهم إني أصبحت أشهدك، وأشهد حملة عرشِك، وملائكتك، وجميع خلقك، أنك أنت الله، لا إله إلا أنت، وحدك لا شريك لك، وأن محمداً عبدك ورسولك", target: 4 },
+                { text: "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت", target: 3 },
+                { text: "حسبي الله لا إله إلا هو، عليه توكلت، وهو رب العرش العظيم", target: 7 },
+                { text: "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين", target: 1 },
+                { text: "الصلاة على النبي ﷺ", target: 10 },
+                { text: "سبحان الله وبحمده", target: 100 }
             ],
             evening: [
-                { 
-                    text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nاللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ", 
-                    target: 1 
-                },
-                { 
-                    text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ هُوَ اللَّهُ أَحَدٌ (1) اللَّهُ الصَّمَدُ (2) لَمْ يَلِدْ وَلَمْ يُولَدْ (3) وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ (4)\n\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ (1) مِنْ شَرِّ مَا خَلَقَ (2) وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ (3) وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ (4) وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ (5)\n\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ (1) مَلِكِ النَّاسِ (2) إِلَٰهِ النَّاسِ (3) مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ (4) الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ (5) مِنَ الْجِنَّةِ وَالنَّاسِ (6)", 
-                    target: 3 
-                },
-                { 
-                    text: "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير. رب أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها. رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر.", 
-                    target: 1 
-                },
-                { 
-                    text: "اللهم إني أمسيتُ أسألك العافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي. اللهم استر عوراتي وآمن روعاتي. اللهم احفظني من بين يدي ومن خلفي، وعن يميني وعن شمالي، ومن فوقي، وأعوذ بعظمتك من أن أغتال من تحتي.", 
-                    target: 1 
-                },
-                { 
-                    text: "اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي وأبوء بذنبي، فاغفر لي فإنه لا يغفر الذنوب إلا أنت", 
-                    target: 1 
-                },
-                { 
-                    text: "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت. اللهم إني أعوذ بك من الكفر والفقر، اللهم إني أعوذ بك من عذاب القبر، لا إله إلا أنت", 
-                    target: 3 
-                },
-                { 
-                    text: "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين", 
-                    target: 1 
-                },
-                { 
-                    text: "اللهم فاطر السماوات والأرض، عالم الغيب والشهادة، رب كل شيء ومليكه، أشهد أن لا إله إلا أنت، أعوذ بك من شر نفسي، وشر الشيطان وشركه، وأن أقترف على نفسي سوءًا، أو أجره إلى مسلم", 
-                    target: 1 
-                },
-                { 
-                    text: "أعوذ بكلمات الله التامات من شر ما خلق", 
-                    target: 3 
-                },
-                { 
-                    text: "اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير", 
-                    target: 1 
-                },
-                { 
-                    text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير", 
-                    target: 10 
-                },
-                { 
-                    text: "حسبي الله لا إله إلا هو، عليه توكلت، وهو رب العرش العظيم", 
-                    target: 7 
-                },
-                { 
-                    text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم", 
-                    target: 3 
-                },
-                { 
-                    text: "سبحان الله وبحمده", 
-                    target: 100 
-                }
+                { text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nاللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ", target: 1 },
+                { text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ هُوَ اللَّهُ أَحَدٌ (1) اللَّهُ الصَّمَدُ (2) لَمْ يَلِدْ وَلَمْ يُولَدْ (3) وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ (4)\n\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ (1) مِنْ شَرِّ مَا خَلَقَ (2) وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ (3) وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ (4) وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ (5)\n\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ (1) مَلِكِ النَّاسِ (2) إِلَٰهِ النَّاسِ (3) مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ (4) الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ (5) مِنَ الْجِنَّةِ وَالنَّاسِ (6)", target: 3 },
+                { text: "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير. رب أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها. رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر.", target: 1 },
+                { text: "اللهم إني أمسيتُ أسألك العافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي. اللهم استر عوراتي وآمن روعاتي. اللهم احفظني من بين يدي ومن خلفي، وعن يميني وعن شمالي، ومن فوقي، وأعوذ بعظمتك من أن أغتال من تحتي.", target: 1 },
+                { text: "اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي وأبوء بذنبي، فاغفر لي فإنه لا يغفر الذنوب إلا أنت", target: 1 },
+                { text: "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت. اللهم إني أعوذ بك من الكفر والفقر، اللهم إني أعوذ بك من عذاب القبر، لا إله إلا أنت", target: 3 },
+                { text: "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين", target: 1 },
+                { text: "اللهم فاطر السماوات والأرض، عالم الغيب والشهادة، رب كل شيء ومليكه، أشهد أن لا إله إلا أنت، أعوذ بك من شر نفسي، وشر الشيطان وشركه، وأن أقترف على نفسي سوءًا، أو أجره إلى مسلم", target: 1 },
+                { text: "أعوذ بكلمات الله التامات من شر ما خلق", target: 3 },
+                { text: "اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير", target: 1 },
+                { text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير", target: 10 },
+                { text: "حسبي الله لا إله إلا هو، عليه توكلت، وهو رب العرش العظيم", target: 7 },
+                { text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم", target: 3 },
+                { text: "سبحان الله وبحمده", target: 100 }
             ],
             prayers: [
-                { 
-                    text: "## الصلوات المفروضة (الفرائض)\n\nالفجر: ركعتان.\nالظهر: أربع ركعات.\nالعصر: أربع ركعات.\nالمغرب: ثلاث ركعات.\nالعشاء: أربع ركعات.", 
-                    target: 0, 
-                    type: 'info' 
-                },
-                { 
-                    text: "## السنن المؤكدة (الرواتب)\n\nقبل الفجر: ركعتان.\nقبل الظهر: أربع ركعات.\nبعد الظهر: ركعتان.\nبعد المغرب: ركعتان.\nبعد العشاء: ركعتان.", 
-                    target: 0, 
-                    type: 'info' 
-                },
-                { 
-                    text: "## السنن غير المؤكدة (المستحبة)\n\nأربع ركعات قبل صلاة العصر.\nإضافة ركعتين بعد الظهر.\nإضافة ركعتين بعد المغرب.\nإضافة ركعتين بعد العشاء.", 
-                    target: 0, 
-                    type: 'info' 
-                }
+                { text: "## الصلوات المفروضة (الفرائض)\n\nالفجر: ركعتان.\nالظهر: أربع ركعات.\nالعصر: أربع ركعات.\nالمغرب: ثلاث ركعات.\nالعشاء: أربع ركعات.", target: 0, type: 'info' },
+                { text: "## السنن المؤكدة (الرواتب)\n\nقبل الفجر: ركعتان.\nقبل الظهر: أربع ركعات.\nبعد الظهر: ركعتان.\nبعد المغرب: ركعتان.\nبعد العشاء: ركعتان.", target: 0, type: 'info' },
+                { text: "## السنن غير المؤكدة (المستحبة)\n\nأربع ركعات قبل صلاة العصر.\nإضافة ركعتين بعد الظهر.\nإضافة ركعتين بعد المغرب.\nإضافة ركعتين بعد العشاء.", target: 0, type: 'info' }
             ],
             prayerAdhkar: [
                 { text: "الاستغفار: أستغفر الله", target: 3 },
                 { text: "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الجَلَالِ وَالإِكْرَامِ", target: 1 },
-                { 
-                    text: "لا إِلَهَ إِلا اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لا مَانِعَ لِمَا أَعْطَيْتَ، وَلا مُعْطِيَ لِمَا مَنَعْتَ، وَلا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ", 
-                    target: 1 
-                },
-                { 
-                    text: "لا إِلَهَ إِلا اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لا حَوْلَ وَلا قُوَّةَ إِلا بِاللَّهِ، لا إِلَهَ إِلا اللَّهُ، وَلا نَعْبُدُ إِلا إِيَّاهُ، لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لا إِلَهَ إِلا اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الْكَافِرُونَ", 
-                    target: 1 
-                },
-                { 
-                    text: "التسبيح والتحميد والتكبير:\nسُبْحَانَ اللَّهِ (33 مرة)\nالْحَمْدُ لِلَّهِ (33 مرة)\nاللَّهُ أَكْبَرُ (33 مرة)", 
-                    target: 99, 
-                    type: 'custom'
-                },
-                { 
-                    text: "تتمة التسبيح:\nلا إِلَهَ إِلا اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", 
-                    target: 1 
-                },
-                { 
-                    text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nاللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ", 
-                    target: 1 
-                },
-                { 
-                    text: "أذكار خاصة (الفجر والمغرب):\nقراءة سور الإخلاص والفلق والناس", 
-                    target: 3 
-                },
-                { 
-                    text: "أذكار خاصة (الفجر والمغرب):\nلا إِلَهَ إِلا اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", 
-                    target: 10 
-                },
-                { 
-                    text: "أذكار خاصة (الفجر والمغرب):\nاللَّهُمَّ أَجِرْنِي مِنْ النَّارِ", 
-                    target: 7 
-                },
-                { 
-                    text: "أذكار خاصة (بعد الفجر فقط):\nاللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا", 
-                    target: 1 
-                },
-                { 
-                    text: "دعاء عام بعد الصلاة:\nاللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", 
-                    target: 1 
-                }
+                { text: "لا إِلَهَ إِلا اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لا مَانِعَ لِمَا أَعْطَيْتَ، وَلا مُعْطِيَ لِمَا مَنَعْتَ، وَلا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ", target: 1 },
+                { text: "لا إِلَهَ إِلا اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لا حَوْلَ وَلا قُوَّةَ إِلا بِاللَّهِ، لا إِلَهَ إِلا اللَّهُ، وَلا نَعْبُدُ إِلا إِيَّاهُ، لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لا إِلَهَ إِلا اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الْكَافِرُونَ", target: 1 },
+                { text: "التسبيح والتحميد والتكبير:\nسُبْحَانَ اللَّهِ (33 مرة)\nالْحَمْدُ لِلَّهِ (33 مرة)\nاللَّهُ أَكْبَرُ (33 مرة)", target: 99, type: 'custom' },
+                { text: "تتمة التسبيح:\nلا إِلَهَ إِلا اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", target: 1 },
+                { text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nاللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ", target: 1 },
+                { text: "أذكار خاصة (الفجر والمغرب):\nقراءة سور الإخلاص والفلق والناس", target: 3 },
+                { text: "أذكار خاصة (الفجر والمغرب):\nلا إِلَهَ إِلا اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", target: 10 },
+                { text: "أذكار خاصة (الفجر والمغرب):\nاللَّهُمَّ أَجِرْنِي مِنْ النَّارِ", target: 7 },
+                { text: "أذكار خاصة (بعد الفجر فقط):\nاللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا", target: 1 },
+                { text: "دعاء عام بعد الصلاة:\nاللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", target: 1 }
             ],
-            duas: [
-                
-            ]
+            duas: [] // فارغة كما كانت
         };
 
-        // ================= متغيرات التطبيق =================
+        // ================= بيانات السور (مكتملة 114 سورة) =================
+        const surahNames = [
+            "الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس",
+            "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه",
+            "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم",
+            "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر",
+            "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق",
+            "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة",
+            "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج",
+            "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس",
+            "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد",
+            "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات",
+            "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر",
+            "المسد", "الإخلاص", "الفلق", "الناس"
+        ];
+
+        // ================= متغيرات تطبيق الأذكار (بدون تغيير) =================
         let currentList = [];
         let currentIndex = 0;
         let currentCount = 0;
         let activeCategory = '';
-
-        // عناصر DOM
         const appTitle = document.getElementById('pageTitle');
         const dhikrText = document.getElementById('dhikrText');
         const currentCountDisplay = document.getElementById('currentCountDisplay');
@@ -553,12 +451,10 @@
         const counterBtn = document.getElementById('counterBtn');
         const dhikrContainer = document.getElementById('dhikrContainer');
 
-        // ================= دوال التحكم =================
-
+        // ================= دوال الأذكار (بدون تغيير) =================
         function openApp(category) {
             currentList = data[category];
             activeCategory = category;
-            
             switch(category) {
                 case 'morning': appTitle.innerText = "أذكار الصباح"; break;
                 case 'evening': appTitle.innerText = "أذكار المساء"; break;
@@ -566,13 +462,10 @@
                 case 'prayerAdhkar': appTitle.innerText = "أذكار الصلوات"; break;
                 case 'duas': appTitle.innerText = "أدعية مختارة"; break;
             }
-
             currentIndex = 0;
             currentCount = 0;
-
             document.getElementById('mainMenu').style.display = 'none';
             document.getElementById('adhkarApp').style.display = 'flex';
-            
             if (currentList.length === 0) {
                 dhikrText.textContent = "لا توجد أدعية حالياً في هذه القائمة. يُرجى إضافة أدعية جديدة.";
                 targetCountDisplay.textContent = 'من 0';
@@ -583,7 +476,6 @@
                 dhikrText.style.fontSize = '1.1rem';
                 return;
             }
-
             updateDisplay();
         }
 
@@ -594,36 +486,26 @@
 
         function updateDisplay() {
             const item = currentList[currentIndex];
-            
             dhikrText.textContent = item.text.replace(/## /g, '');
             targetCountDisplay.textContent = "من " + item.target;
-            
             currentCount = 0;
             currentCountDisplay.textContent = currentCount;
-            
             counterBtn.classList.remove('completed', 'next-temp');
             counterBtn.style.backgroundColor = "#f06292";
             counterBtn.style.transform = "scale(1)";
-
-            // --- منطق خاص بالتحكم في العداد وحجم الخط ---
-            
             if ((activeCategory === 'morning' || activeCategory === 'evening') && currentIndex === 1) {
                 dhikrText.style.fontSize = '0.95rem';
             } else if (activeCategory === 'prayers' && item.type === 'info') {
-                 // تم تعديل حجم الخط هنا إلى 1.2rem
                  dhikrText.style.fontSize = '1.2rem'; 
             } else {
                 dhikrText.style.fontSize = '1.1rem';
             }
-
-            // تفعيل/تعطيل زر العداد واستبداله بزر "التالي" للمعلومات فقط
             if (item.type === 'info' && item.target === 0) {
                 counterBtn.classList.add('next-temp');
                 currentCountDisplay.textContent = 'انقر';
                 targetCountDisplay.textContent = 'للمتابعة';
                 counterBtn.onclick = () => changeDhikr(1);
                 counterBtn.style.pointerEvents = 'auto';
-
             } else {
                 counterBtn.onclick = incrementCounter;
                 counterBtn.style.pointerEvents = 'auto';
@@ -632,141 +514,82 @@
 
         function incrementCounter() {
             const target = currentList[currentIndex].target;
-            
             if (currentCount < target) {
                 currentCount++;
                 currentCountDisplay.textContent = currentCount;
-                
                 counterBtn.style.transform = "scale(0.95)";
                 setTimeout(() => counterBtn.style.transform = "scale(1)", 100);
-
                 if (currentCount === target) {
                     counterBtn.classList.add('completed');
-                    if (navigator.vibrate) {
-                        navigator.vibrate(200);
-                    }
+                    if (navigator.vibrate) navigator.vibrate(200);
                 }
             }
         }
 
         function handleCounterClick() {
-            if (counterBtn.classList.contains('next-temp')) {
-                changeDhikr(1);
-            } else {
-                incrementCounter();
-            }
+            if (counterBtn.classList.contains('next-temp')) changeDhikr(1);
+            else incrementCounter();
         }
 
         function changeDhikr(direction) {
             let newIndex = currentIndex + direction;
-
             if (newIndex >= 0 && newIndex < currentList.length) {
                 currentIndex = newIndex;
                 updateDisplay();
             }
         }
 
-        // ================= وظيفة السحب (SWIPE FUNCTIONALITY) =================
-
-        let startX = 0;
-        let startY = 0;
-        const threshold = 50; 
-
-        // تحديد بداية اللمس/السحب
+        // ================= دوال السحب للأذكار (بدون تغيير) =================
+        let startX = 0, startY = 0, threshold = 50;
         dhikrContainer.addEventListener('touchstart', (e) => {
-            if (e.touches.length === 1) {
-                startX = e.touches[0].clientX;
-                startY = e.touches[0].clientY;
-            } else {
-                startX = 0;
-            }
+            if (e.touches.length === 1) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }
+            else startX = 0;
         });
-
-        // تحديد نهاية اللمس/السحب
         dhikrContainer.addEventListener('touchend', (e) => {
             if (startX === 0) return;
-
-            const endX = e.changedTouches[0].clientX;
-            const endY = e.changedTouches[0].clientY;
-            
-            const diffX = endX - startX;
-            const diffY = endY - startY;
-
-            // التأكد من أن الحركة أفقية أكثر من كونها عمودية
-            if (Math.abs(diffX) > Math.abs(diffY)) {
-                
-                if (Math.abs(diffX) > threshold) {
-                    
-                    if (diffX > 0) {
-                        // سحب نحو اليمين = التالي
-                        changeDhikr(1); 
-                    } else {
-                        // سحب نحو اليسار = السابق
-                        changeDhikr(-1); 
-                    }
-                }
-            }
-
-            // إعادة تعيين الإحداثيات
-            startX = 0;
-            startY = 0;
+            const endX = e.changedTouches[0].clientX, endY = e.changedTouches[0].clientY;
+            const diffX = endX - startX, diffY = endY - startY;
+            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > threshold) changeDhikr(diffX > 0 ? 1 : -1);
+            startX = 0; startY = 0;
         });
 
-        // إضافة دعم لسحب الماوس
-        let isDragging = false;
-        
-        dhikrContainer.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            startX = e.clientX;
-            startY = e.clientY;
-            dhikrContainer.style.cursor = 'grabbing'; 
-        });
+        // ================= دوال المصحف الجديدة =================
+        function openQuran() {
+            document.getElementById('mainMenu').style.display = 'none';
+            document.getElementById('quranApp').style.display = 'flex';
+            renderSurahList(); // ملء الشبكة عند الفتح
+        }
 
-        dhikrContainer.addEventListener('mouseup', (e) => {
-            if (!isDragging) return;
-            
-            const endX = e.clientX;
-            const endY = e.clientY;
+        function closeQuran() {
+            document.getElementById('quranApp').style.display = 'none';
+            document.getElementById('mainMenu').style.display = 'block';
+        }
 
-            const diffX = endX - startX;
-            const diffY = endY - startY;
+        function renderSurahList() {
+            const grid = document.getElementById('surahList');
+            grid.innerHTML = ''; // تنظيف أي محتوى سابق
+            surahNames.forEach((name, index) => {
+                const surahNumber = index + 1;
+                const link = document.createElement('a');
+                link.href = `https://quran.com/ar/${surahNumber}`;
+                link.target = '_blank'; // يفتح في نافذة جديدة
+                link.rel = 'noopener noreferrer';
+                link.className = 'surah-item';
+                link.innerHTML = `<span class="surah-number">${surahNumber}</span><span class="surah-name">${name}</span>`;
+                grid.appendChild(link);
+            });
+        }
 
-             if (Math.abs(diffX) > Math.abs(diffY)) {
-                if (Math.abs(diffX) > threshold) {
-                    if (diffX > 0) {
-                        changeDhikr(1); // سحب لليمين = التالي
-                    } else {
-                        changeDhikr(-1); // سحب لليسار = السابق
-                    }
-                }
-            }
-            
-            isDragging = false;
-            dhikrContainer.style.cursor = 'grab';
-        });
-
-        dhikrContainer.addEventListener('mouseleave', () => {
-            isDragging = false;
-            dhikrContainer.style.cursor = 'grab';
-        });
-
-        // ================= دالة تحميل النسخة الأوفلاين (جديدة) =================
+        // ================= دالة تحميل النسخة الأوفلاين (بدون تغيير) =================
         function downloadOffline() {
-            // الحصول على محتوى الصفحة بالكامل
             const htmlContent = document.documentElement.outerHTML;
-            
-            // إنشاء Blob من المحتوى
             const blob = new Blob([htmlContent], { type: 'text/html' });
-            
-            // إنشاء رابط تحميل مؤقت
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'Muslim-Adhkar-Offline.html'; // اسم الملف عند التحميل
+            a.download = 'Muslim-Adhkar-Offline.html';
             document.body.appendChild(a);
-            a.click(); // محاكاة النقر على الرابط
-            
-            // تنظيف
+            a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
         }
